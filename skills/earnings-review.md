@@ -2,7 +2,9 @@
 
 对 $ARGUMENTS 进行财报精读分析。
 
-**支持输入格式**：`公司名 季度`，例如：`腾讯 2025Q4`、`PDD 2025年报`、`美团 最新`（默认读取最近一期）
+**支持输入格式**：`公司名 季度`，例如：`腾讯 {YYYY}Q{N}`、`PDD {YYYY}年报`、`美团 最新`（默认读取最近一期）
+
+**确定"最近一期"**：先运行 `date` 确认当日日期，按 `skills/financial-data.md`「最新财报期数与业绩预告规范」推算最新应已披露的财季；A 股同步检索业绩预告/快报，数据源未更新时标注「数据源尚未更新至 {期数}」。
 
 > "我从不看卖方研报，只读原始财报。" —— 李录
 >
@@ -38,7 +40,7 @@
 3. **管理层致股东信**（如有年报）：完整阅读
 4. **投资者日/分析师日材料**（如近期有）
 
-如果无法获取完整原文，按 `skills/financial-data.md` 规范使用标准数据源拼凑（美股：macrotrends+stockanalysis；港股：aastocks+macrotrends；A股：东方财富+巨潮资讯），但必须标注"非原始财报，来自第三方汇总"，且关键数据两源误差>1%须标记。
+如果无法获取完整原文，按 `skills/financial-data.md` 规范使用标准数据源拼凑（美股：macrotrends+stockanalysis；港股：aastocks+macrotrends；A股：东方财富+巨潮资讯；台股：FinMind `tools/twstock_data.py`+Goodinfo），但必须标注"非原始财报，来自第三方汇总"，且关键数据两源误差>1%须标记。
 
 ### 第二步：核心财务数据提取与验证
 
@@ -78,9 +80,9 @@
 **数据验证**：使用 `tools/financial_rigor.py` 对关键数据进行校验：
 
 ```bash
-# 收入和净利润交叉验证（至少2个来源）
+# 收入和净利润交叉验证（至少2个来源；以下示例单位为元，实际取数须统一币种和单位）
 python3 tools/financial_rigor.py cross-validate \
-  --metric "revenue" --values 108.3e9 107.9e9 --sources "公司财报" "Yahoo Finance"
+  --field "revenue" --values '{"公司财报": 108.3e9, "Yahoo Finance": 107.9e9}' --unit "元"
 
 # 市值校验
 python3 tools/financial_rigor.py verify-market-cap \
@@ -188,7 +190,7 @@ python3 tools/financial_rigor.py verify-valuation \
 
 ### 第七步：保存报告
 
-将报告写入 `reports/{公司名}-earnings-{期间}.md`，例如 `reports/腾讯-earnings-2025Q4.md`
+创建公司目录（如不存在），将精读报告写入 `reports/{公司名}/{公司名}-earnings-{期间}-精读.md`，例如 `reports/腾讯/腾讯-earnings-{YYYY}Q{N}-精读.md`。不带 `-精读` 后缀的文件名留给 `/earnings-team` 的公众号定稿。
 
 ### 第八步：数据抽检（准出流程）
 
@@ -196,15 +198,15 @@ python3 tools/financial_rigor.py verify-valuation \
 
 ```bash
 # Step 1 — 提取抽检清单
-python3 ~/ai-berkshire/tools/report_audit.py extract \
-  --report reports/{公司名}-earnings-{期间}.md
+python3 tools/report_audit.py extract \
+  --report reports/{公司名}/{公司名}-earnings-{期间}-精读.md
 
 # Step 2 — 对清单每项从可靠信源取数（参见 skills/financial-data.md）
 
 # Step 3 — 输出准出/打回判决
-python3 ~/ai-berkshire/tools/report_audit.py verdict \
+python3 tools/report_audit.py verdict \
   --results '<填好的JSON>' \
-  --report {报告文件名}
+  --report reports/{公司名}/{公司名}-earnings-{期间}-精读.md
 ```
 
 **【准出】** 全部通过 → 发布；**【打回】** 有不通过 → 修正后重审。

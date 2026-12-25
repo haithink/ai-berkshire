@@ -1,0 +1,6 @@
+# Dedicated local strategy runtime dependencies, installed in backtest_vendor.
+pandas==2.3.3
+numpy==2.5.5
+python-dateutil==4.0.0
+pytz==2026.6
+tzdata==2026.6

@@ -1,0 +1,42 @@
+.bc{font:14px/1.6 "Microsoft YaHei UI",system-ui,sans-serif;color:#1b3643;--bc-accent:#036b61;font-variant-numeric:tabular-nums;min-width:0;max-width:100%;scroll-margin-top:76px}
+#portfolio .bc{margin-top:16px;--bc-accent:#2057bd}
+.bc [hidden]{display:none!important}
+.bc .bc-top,.bc .bc-controls,.bc .bc-pager,.bc .bc-tabs{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.bc .bc-top{justify-content:space-between;gap:6px}
+.bc .bc-top h2{display:block;font-size:19px;line-height:1.4;margin:0}
+.bc h2 small,.bc-tag{display:inline-block;font-size:12px;font-weight:500;background:#e6f5ef;color:#076759;padding:2px 7px;border-radius:5px;vertical-align:middle}
+.bc .bc-date,.bc .bc-status,.bc .bc-help,.bc .bc-pager{font-size:13px;color:#516876;margin:8px 0}
+.bc .bc-date{margin-bottom:12px}
+.bc .bc-pager{justify-content:end}.bc .bc-pager:empty{display:none}
+.bc .bc-tabs{padding:3px;background:#edf2f5;border-radius:7px;gap:3px}
+.bc .bc-controls label{font-size:13px;display:inline-flex;align-items:center;gap:4px;margin:0;white-space:nowrap;font-weight:500;color:#405b6b}
+.bc .bc-controls input[type=checkbox]{height:15px;width:15px;margin:0 2px;accent-color:var(--bc-accent);cursor:pointer}
+.bc .bc-controls input[type=search],.bc .bc-controls select,.bc button{box-sizing:border-box;font:inherit;line-height:1.5;padding:5px 10px;border-radius:6px;border:1px solid #cddae0;background:#fff;color:#294759;width:auto;height:auto}
+.bc .bc-controls input[type=search]{margin-left:auto;width:186px;max-width:100%;font-size:13px;cursor:text}
+.bc button{font-size:13px;display:inline-flex;cursor:pointer;align-items:center;text-align:left;gap:4px}
+.bc .bc-tabs button{font-size:14px;line-height:1.5;font-weight:600;min-height:32px;padding:5px 12px;border:none;background:transparent}
+.bc .bc-tabs button[aria-pressed=true]{color:white;background:var(--bc-accent)}
+.bc button:hover{background:#eaf4f6}.bc button:disabled{opacity:.48;cursor:default}
+.bc .bc-scroll{overflow:auto;width:100%}.bc table{border-collapse:collapse;width:100%;min-width:800px;margin:0;font-size:13px}
+.bc th,.bc td{background:transparent;white-space:nowrap;padding:9px 10px;text-align:right;font-size:13px;line-height:1.5;border-bottom:1px solid #e6edef;color:#243e50}
+.bc th{background:#f1f5f7;color:#526a78;font-size:12px;position:static}
+.bc th:first-child,.bc td:first-child{text-align:left}
+.bc .bc-scroll td small{display:block;color:#637986;font-size:12px;white-space:normal;max-width:220px;overflow-wrap:anywhere}
+.bc .bc-scroll td:not(:first-child) small{margin-left:auto}
+.bc tr:hover{background:#f8fafc}
+.bc td button,.bc td b{color:var(--bc-accent);font-weight:600}
+.bc .bc-scroll [data-expand]{background:none;border:0;padding:1px 0;font-size:14px}
+.bc [aria-expanded=true] span{transform:rotate(180deg)}
+.bc .bc-scroll td[colspan]{white-space:normal;padding:0;background:#f3f8fa;text-align:left}
+.bc .bc-detail{padding:13px 18px;overflow-wrap:anywhere;max-width:960px;font-size:13px}
+.bc .bc-detail p,.bc .bc-help p{margin:5px 0;color:#405b69}
+.bc .bc-funds{max-height:220px;overflow:auto}
+.bc .bc-funds>div{display:flex;justify-content:space-between;border-top:1px solid #dbe7eb;padding:6px 0}
+.bc td b.bc-muted{color:#9a5620}.bc .bc-help{margin-bottom:0}.bc .bc-help summary{margin:0;cursor:pointer;color:var(--bc-accent)}
+@media(max-width:760px){.bc .bc-controls input[type=search]{width:100%;margin:0}.bc .bc-detail{max-width:76vw}.bc .bc-controls{gap:6px}.bc .bc-tabs button{padding:4px 8px}.bc .bc-scroll{max-height:470px}.bc th:first-child,.bc tr td:first-child:not([colspan]){position:sticky;left:0;background:#f6f9fa;z-index:1}}
+
+#portfolio .bc .bc-controls label{display:inline-flex;align-items:center;gap:5px;flex:none;font-size:13px}
+#portfolio .bc .bc-controls input[type=checkbox]{width:15px;height:15px;flex:0 0 15px;margin:0 2px;padding:0}
+#portfolio .bc .bc-controls input[type=search]{width:178px;height:34px;margin:0 0 0 auto;font-size:13px}
+#portfolio .bc .bc-controls select{width:auto;margin:0;height:34px;padding:4px 7px;font-size:13px}
+@media(max-width:760px){#portfolio .bc .bc-controls input[type=search]{width:100%;margin:0}}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>红利 ETF｜持有还是择时</title>
+<style>
+:root{--ink:#162f38;--muted:#566e75;--green:#007768;--rust:#ae502e;--hair:#dce5e3}
+*{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:var(--ink);font:15px/1.7 "Microsoft YaHei UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1190px;margin:auto;padding:0 22px}header{background:#103540;color:white;border-top:5px solid #23ac8f;padding:32px 0 30px}header p{color:#dae9e6;max-width:900px;font-size:16px}h1{font:600 clamp(24px,4vw,36px)/1.35 'Microsoft YaHei UI',sans-serif;letter-spacing:1px;margin:10px 0}h2{font-size:21px;line-height:1.4;margin:0 0 14px}h3{font-size:16px;margin:18px 0 7px}p{margin:8px 0}header span{color:#92d3c4;font-size:12px;letter-spacing:2px}header button{float:right;background:transparent;border-color:#71969c;color:#fff}
+nav{display:flex;gap:22px;position:sticky;top:0;z-index:2;overflow:auto;background:#f2f5f4;padding:13px 0;white-space:nowrap;font-weight:600}a{color:#006e64;text-decoration:none}a:hover{text-decoration:underline}section,.card{background:white;border:1px solid var(--hair);padding:22px;border-radius:12px;margin-bottom:14px;scroll-margin-top:62px}section p,small,.muted{color:var(--muted)}small{font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{padding:15px 20px}.card b{font-size:25px;display:block;letter-spacing:-.5px}.card em{font-style:normal;font-size:13px;color:var(--green)}.tag{background:#e6f6ef;color:#006a5b;padding:3px 9px;border-radius:5px;font-weight:500;display:inline-block;font-size:13px}
+.wrap{overflow:auto;max-width:100%}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;text-align:right}td,th{padding:8px 11px;border-bottom:1px solid #e8efed}th{background:#f3f7f6;color:var(--muted);font-weight:500}td:first-child,th:first-child{text-align:left}tr:hover,tr.focus{background:#edf9f5}tr.focus{font-weight:600;color:#075d54}
+.note{background:#fbf5e8;border-left:3px solid #d99841;color:#86501e;padding:10px 16px;margin:12px 0}.line{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center}select,button{font:inherit;background:white;border-radius:6px;border:1px solid #becfcc;padding:5px 9px;color:var(--ink);cursor:pointer}label{font-size:14px;color:#4b666e}label select{margin-left:4px}#plot{width:100%;height:300px;display:block}#legend{display:flex;gap:16px;flex-wrap:wrap;font-weight:600;font-size:13px}
+summary{cursor:pointer;font-weight:600;margin-top:14px}footer{padding:18px 0 40px;color:var(--muted);font-size:13px}.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}.split>div{min-width:0}#track b,.amt{color:var(--green)}.meter{display:inline-block;width:68px;background:#eff2ef;height:9px;margin-right:10px;text-align:left;border-radius:2px;overflow:hidden}.meter span{display:block;height:100%}
+@media(max-width:770px){.grid,.split{grid-template-columns:100%;gap:0}main,header>div{padding:0 10px}section{padding:14px}nav{gap:14px}header button{display:none}.card{padding:10px 15px}#plot{height:230px}.card b{font-size:20px}}
+@media print{nav,button{display:none}section{break-inside:avoid;padding:10px}header{color:#152f39;background:white}header span,header p{color:#233}td,th{padding:4px;font-size:10px}body{font-size:11px}.wrap{overflow:visible}.split{display:block}}
+</style></head><body>
+<header><div><button id="print">打印 / 存为 PDF</button><span id="label"></span><h1>红利 ETF　持有还是择时？</h1><p>低费率有长期价值，但和指数选择是两个问题。估值调仓能减轻部分时期的回撤，在实际 ETF 样本中，收益优势较小且不稳定。</p></div></header>
+<main>
+<nav><a href="#compare">基金比较</a><a href="#signals">估值位置</a><a href="#test">策略回测</a><a href="#lots">整手与成本</a><a href="#methods">口径与来源</a></nav>
+<div id="account"></div>
+<section id="compare"><div class="line"><h2>01　四只基金的区别</h2><span class="tag">分红再投资 · 人民币净值</span></div>
+<div id="funds"></div><small>规模单位为亿元，取自 12 月 24 日理杏仁快照。日均成交按最近 20 个交易日收盘价 × 成交份额估算。费率取各产品资料概要披露的年化综合运作费率，净值已扣除相关费用。点击代码可看公告。</small>
+<div id="track"></div><h3>在共同存续期内直接比较</h3><div id="pair"></div><p>两组各从较晚上市的基金首个交易日收盘算起。持有人的个人收益还取决于实际买入和分红处理。港股资产有汇率、股息税、跨市场交易日和折溢价风险。</p>
+<div class="split" id="overlap"></div><small>按 2026-11-30 最近完整权重快照，以两指数每只共同成分股的较小权重求和。12 月如有调样，重叠可能变化。相关系数是 252 个交易日人民币净值日收益相关性。</small>
+</section>
+<section id="signals"><div class="line"><h2>02　当前在历史上贵不贵</h2><label>历史窗口<select id="window"><option value="5">5 年</option><option value="3">3 年</option><option value="10">10 年</option></select></label></div>
+<p>理杏仁指数市值加权口径。估值分数 =（滚动市盈率分位 + 市净率分位 + 100% − 股息率分位）÷ 3，再换算成 0 至 100 分。分数越高，估值相对自身历史越贵。分数不代表下跌概率。</p>
+<div id="vals"></div><p>截至 2026-12-23 的数据是月中观察值，最近完整月末为 11 月 30 日。历史不足显示缺失。指数股息率不等于 ETF 实际现金派息率。5 年窗口包含较多低估值年份，建议同时查看 10 年窗口。</p>
+<div class="note">同样处于偏贵区间，历史上中证红利与上证红利随后一年的表现方向并不一致。单独一个高分不足以构成卖出依据。</div>
+</section>
+<section id="test"><div class="line"><h2>03　用相同资金比较</h2><label>回测标的<select id="asset"></select></label></div><div id="horizon" class="muted"></div>
+<p>月末收盘后计算估值，下一交易日收盘调整。≤20 分持有 100%，20 至 80 分之间持有 75%，≥80 分持有 50%。比例只针对独立的模拟资金。现金年化假设 1.5%，单边成本万分之五。</p>
+<div class="line"><div id="legend"></div><label>曲线<select id="chart"><option value="wealth">10 万元初始资金</option><option value="flow">每月新增 1,000 元</option></select></label></div>
+<canvas id="plot" aria-label="月末资产变化，纵轴为万元"></canvas><small>曲线按月末绘制，含截止日。最大回撤按完整日序列计算。末值含未投资现金。</small>
+<h3>一次投入 10 万元</h3><div id="stats"></div><small>等平均仓位使用事后测得的估值策略平均仓位，仅供归因。固定比例每月再平衡。温和调仓用 100% / 87.5% / 75%。单指标测试沿用主规则的阈值，属于探索性比较。</small>
+<div id="comment"></div>
+<h3>每月投入 1,000 元</h3><div id="dca"></div><p>普通定投全部买入。估值定投按便宜、中间、偏贵分别计划买入 1,500、1,000、500 元，超出当期入金部分只动用已积累现金，不借款、不卖出。按实际日期计算资金加权年化收益率（XIRR）。</p>
+<div class="split"><div><h3>估值分组后 12 个月的标的收益</h3><div id="fwd"></div></div><div><h3>估值调仓的滚动胜率</h3><div id="rolling"></div></div></div>
+<p>分组统计从信号执行日到第 12 个后续执行日的含息收益，未扣模拟交易费。滚动胜率按完整月末计算。相邻窗口高度重叠，不能将窗口数当作独立样本数。</p>
+<details><summary>查看交易费、现金收益、估值窗口和阈值的敏感性</summary><div id="stress"></div><p>数值为年化收益。1 bp = 0.01 个百分点。等起点试验设为 2015 年 6 月，恰逢牛市高位，不能据此挑选最优窗口。对指数另列按现行基金综合费率估算的情形，不代表历史实际费率。</p></details>
+</section>
+<section id="lots"><div class="line"><h2>04　实际 ETF 整手模拟</h2><div><label>本金<select id="capital"><option value="20000">2 万元</option><option value="100000">10 万元</option></select></label>　<label>最低佣金<select id="minimum"><option value="5">5 元</option><option value="0">0 元</option></select></label></div></div>
+<div id="real"></div><p>按月末信号于下一交易日开盘价估算成交，100 份一手，按可用资金向下取整。佣金万分之 2.5，另计滑点万分之 2.5。除息时计应收，发放日收盘后现金可用，在下次月度检查再买入。最低佣金与滑点均为情景假设。未模拟盘口、开盘成交不确定性或个别券商限制。</p></section>
+<section id="methods"><h2>05　研究范围与局限</h2>
+<p>① 理杏仁本地指数库提供全收益点位、PE / PB / 股息率、基金映射、规模和权重。每次只用信号日及之前完整回看期内的有效观测，分位为不高于当日数值的比例。历史库可能有后续修订。中证红利和上证红利主测试均从 2013-06-03 起，保证完整 5 年预热。其他指数和 ETF 见各自起点。</p>
+<p>② 基金比较用单位净值加逐次现金派息复算含息收益，与公布的每日涨跌幅核对。主回测用理杏仁全收益指数或 ETF 实际场内收盘价，ETF 在除息日模拟分红立即再投入，允许零碎份额，未另扣已反映在价格中的基金费用。整手试验单独处理派息到账和开盘成交。未计期末清仓成本。</p>
+<p>③ 指数主测未扣基金运作费。一次投入的年化按实际天数及 365 天计算，最大回撤以正数表示，夏普按 252 个交易日、现金利率作参照。所有收益均为历史模拟。两只港股 ETF 只有 21 个月共同完整信号，回测采用 3 年估值窗口和人民币场内价格，无法验证完整周期。</p>
+<p>④ 这组比较没有独立的未来样本。低 PB 单指标在长序列中表现较好，但在 2020 年以来的两只 A 股 ETF 上均未跑赢持有。不同窗口与参数的差别应视为不确定性。</p>
+<div id="sources"></div></section><footer>AI Berkshire　/　红利投资研究　·　生成于 2026-12-25　·　历史行情截至 2026-12-23　·　仅供研究</footer></main>
+<script id="data" type="application/json">__PAYLOAD__</script><script>__LOGIC__</script></body></html>

@@ -1,0 +1,7 @@
+*
+!.gitignore
+!*.py
+!*.js
+!*.md
+!template.html
+!report.html

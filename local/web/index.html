@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI Berkshire · 投研工作台</title><link rel="icon" href="/brand.svg"><link rel="stylesheet" href="/style.css"><script defer src="/valuation.js"></script><script defer src="/app.js"></script><link rel="stylesheet" href="/skills.css"><script defer src="/skills.js"></script><link rel="stylesheet" href="/portfolio.css"><script defer src="/portfolio.js"></script><link rel="stylesheet" href="/data.css"><script defer src="/data.js"></script><link rel="stylesheet" href="/valuation.css"><link rel="stylesheet" href="/backtest.css"><script defer src="/script_editor.js"></script><script defer src="/script_view.js"></script><script defer src="/backtest_form.js"></script><script defer src="/backtest_view.js"></script><script defer src="/backtest.js"></script><link rel="stylesheet" href="/settings.css"><script defer src="/settings.js"></script><link rel="stylesheet" href="/market.css"><script defer src="/market.js"></script><link rel="stylesheet" href="/opportunities.css"><script defer src="/opportunities.js"></script><link rel="stylesheet" href="/paper.css"><script defer src="/paper.js"></script></head>
+<body>
+<div id="readingPage" hidden></div>
+<div id="shade"></div>
+<aside id="side">
+ <div class="brand"><img src="/brand.svg" alt="">AI Berkshire</div>
+ <nav><div class="label">工作空间</div>
+ <button data-page="home" class="active"><i data-i="dashboard"></i>投研工作台</button>
+ <button data-page="skills"><i data-i="overview"></i>技能库<span class="count24">24</span></button>
+ <button data-page="portfolio"><i data-i="finance"></i>我的持仓诊断</button>
+ <button data-page="paper"><i data-i="history"></i>模拟仓跟踪</button>
+ <button data-page="market"><i data-i="overview"></i>全市场研究</button>
+ <button data-page="watch"><i data-i="star"></i>我的自选<span id="nw"></span></button>
+ <button data-page="library"><i data-i="files"></i>研报历史<span id="nh"></span></button>
+ <button data-page="data"><i data-i="download"></i>本地数据中心</button><button data-page="backtest"><i data-i="finance"></i>本地策略回测</button><button data-page="settings"><i data-i="sliders"></i>密钥与计费</button></nav>
+ <div class="recent"><div class="label">最近查看</div><div id="recent"></div></div>
+ <div class="mtn" id="mtn" aria-hidden="true"></div>
+ <div class="sideFooter"><button data-action="help"><i data-i="book"></i>使用与数据说明</button><div class="workspace"><i data-i="shield"></i><div>本地工作区<small>报告保存在此设备</small></div></div></div>
+</aside>
+<main>
+ <header><button class="bare" id="menu" aria-label="展开或收起菜单"><i data-i="panel"></i></button><span class="divider"></span><h1>投研工作台</h1><div class="topright"><span class="health" id="health">连接中</span><span class="divider"></span><i data-i="calendar"></i><span id="date"></span><button data-action="help" class="bare" title="使用说明" aria-label="使用说明"><i data-i="help"></i></button></div></header>
+ <div class="wrap"><div id="taskBar" hidden></div><section id="paper" hidden></section><section id="market" hidden></section><section id="settings" hidden></section><section id="backtest" hidden></section><section id="data" hidden></section><section id="portfolio" hidden></section><section id="home">
+  <div class="searchrow"><form id="search"><i data-i="search"></i><input autocomplete="off" spellcheck="false" placeholder="输入股票代码或公司简称" aria-label="股票代码或公司简称" id="query" maxlength="18"><button id="go" class="primary">查询</button><div id="matches" hidden></div></form>
+  <div class="quick"><span>快速查看</span><button data-code="600519">贵州茅台</button><button data-code="300750">宁德时代</button><button data-code="002594">比亚迪</button></div></div>
+  <div id="warning" role="alert" hidden></div>
+  <div class="columns"><div class="stack">
+   <section class="card stock" id="stock"><div class="waiting">正在获取市场数据…</div></section>
+   <section class="card lower" id="fin"></section>
+  </div><div class="stack">
+    <section class="card config"><div class="between"><h2><i data-i="sliders"></i>研究配置</h2><button class="link" data-page="skills">全部 24 项技能 <i data-i="right"></i></button></div>
+    <h3>分析模式</h3><div id="modes"></div>
+    <h3>分析引擎</h3><div id="engines"><button data-engine="local" class="active"><i data-i="cpu"></i>本地分析</button><button data-engine="deepseek"><i data-i="whale"></i>DeepSeek</button></div>
+    <div id="explain">基于财务规则计算，不调用付费接口</div>
+    <button class="primary generate" id="generate" disabled><i data-i="spark"></i>生成研究报告</button>
+    </section>
+    <section class="card last"><div class="between"><h2><i data-i="history"></i>最近研报</h2><button class="link" data-page="library">查看全部 <i data-i="right"></i></button></div><div id="last"></div></section>
+  </div></div>
+ </section>
+ <section hidden id="skills"></section><section hidden id="watch"></section><section hidden id="library"></section>
+ <footer>AI Berkshire <b>·</b> 数据来自腾讯行情与东方财富，可能存在延迟。仅供学习与研究，不构成投资建议。</footer>
+ </div>
+</main>
+<dialog id="dialog"><div class="dialogTop"><h2 id="dialogTitle"></h2><button class="bare" data-action="close" aria-label="关闭"><i data-i="close"></i></button></div><div id="modalBody"></div><div id="modalFoot"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

@@ -1,0 +1,37 @@
+#backtest{background:#fff;color:#1e3a5f;font-family:system-ui,sans-serif}
+#backtest button{background:#2563eb;color:#fff;border:none;border-radius:6px;padding:8px 16px;cursor:pointer}
+#backtest .bt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+#backtest .bt-grid label{display:flex;flex-direction:column;gap:6px;font-size:14px}
+#backtest .bt-grid input,#backtest .bt-grid select{border:1px solid #cbd5e1;border-radius:6px;padding:8px;font-size:14px}
+#backtest .bt-form,#backtest .bt-result{padding:24px}
+#backtest .bt-form{display:block;max-width:none;width:100%}
+#backtest .bt-grid{width:100%;min-width:0}
+#backtest .bt-grid input,#backtest .bt-grid select{width:100%;min-width:0;flex:none}
+#backtest .bt-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+#backtest .bt-card{padding:16px;border:1px solid #dbeafe;border-radius:8px}
+#backtest .bt-card b{font-size:24px;color:#2563eb}
+#backtest .bt-chart{width:100%;height:auto}
+#backtest .bt-chart text{width:100%;font-size:11px}
+#backtest .bt-warnings{background:#fef9c3;padding:12px;border-radius:6px}
+#backtest .bt-table-wrap{overflow-x:auto}
+#backtest .bt-table-wrap th,#backtest .bt-table-wrap td{padding:8px;white-space:nowrap}
+#backtest .bt-actions{display:flex;gap:12px}
+#backtest pre{white-space:pre-wrap;word-break:break-word}
+#backtest #btScriptPanel{margin-top:24px;padding-top:18px;border-top:1px solid #dce3ef}
+#backtest #btScriptPanel>label{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+#backtest #btScriptPanel input,#backtest #btScriptPanel select{padding:8px;border:1px solid #cbd5e1;border-radius:6px;max-width:100%;height:auto;flex:none}
+#backtest #btSource{display:block;width:100%;min-height:420px;resize:vertical;font:13px/1.7 Consolas,monospace;tab-size:4;padding:16px;color:#dce8f7;background:#122137;border:1px solid #334760;border-radius:8px;white-space:pre;overflow:auto}
+#backtest .bt-api{margin-top:18px;padding:14px;background:#f1f5fb;border-radius:8px;line-height:1.9}
+#backtest .bt-api p{margin-top:9px}
+#backtest .bt-editor-heading span{color:#64748b;font-size:12px}
+#backtest pre{max-height:500px;overflow:auto;padding:12px;background:#f5f7fb;font-size:12px}
+#backtest .bt-card small{display:block;color:#718096;margin-bottom:8px}
+#backtest .bt-result{margin-top:24px}
+#backtest .bt-actions{flex-wrap:wrap;margin-top:20px}
+#backtest button:disabled{opacity:.5;cursor:default}
+#backtest #btStatus:not(:empty){padding:14px;margin:14px 0;background:#eff5ff;border-radius:8px}
+#backtest .bt-hint{margin:10px 0 18px;line-height:1.7;color:#64748b}
+#backtest .bt-warnings{padding:14px 18px 14px 32px;line-height:1.8}
+#backtest .bt-item{margin-top:10px;overflow-wrap:anywhere}
+#backtest .bt-item button{text-align:left;justify-content:flex-start;line-height:1.6}
+@media(max-width:600px){#backtest .bt-form,#backtest .bt-result{padding:16px}#backtest .bt-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#backtest .bt-card b{font-size:20px}}

@@ -1,0 +1,19 @@
+# Allow only reviewed application source. Runtime data stays local.
+*
+!.gitignore
+!*.py
+!*.ps1
+!*.js
+!*.css
+!*.svg
+!index.html
+!lxr_fields.json
+!lxr_index_fields.json
+!backtest-requirements.txt
+!requirements-data.txt
+!requirements-pdf.txt
+!README.md
+!booklab/
+!backtesting/
+!dividendlab/
+!tests/
